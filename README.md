@@ -336,7 +336,7 @@ and correctness preflight are outside the timed regions, and neither command enf
 threshold. The benchmark commands compile the current source and benchmark fixtures to ESM under `dist/esm/benchmark`
 and run them with Vitest's native module runner, so timing excludes Vite's module-export getters.
 
-The following calibration results were measured on 2026-08-22 with Node.js 24.19.0, npm 11.17.0, Vitest 4.1.10, Linux
+The following calibration results were measured on 2026-12-26 with Node.js 24.24.0, npm 11.21.3, Vitest 5.1.2, Linux
 7.0.0 on x86-64, and a four-core Intel N95.
 
 ### Runtime
@@ -348,10 +348,10 @@ margin of error.
 
 | Workflow                              | Schedule                                   | Calls | Mean (ms) | RME      | Samples |
 | ------------------------------------- | ------------------------------------------ | ----: | --------: | -------- | ------: |
-| `diffLines`                           | Representative size/edit mix               | 1,000 |  1,015.40 | +/-1.22% |       3 |
-| `diffGraphemes`                       | Representative prose and mixed-Unicode mix | 1,000 |  2,057.85 | +/-1.18% |       3 |
-| `diffGraphemes` + `cleanupSemantic`   | Scaled representative grapheme mix         | 1,000 |  2,004.82 | +/-1.23% |       3 |
-| `diffGraphemes` + `cleanupEfficiency` | Scaled representative grapheme mix         | 1,000 |  2,040.89 | +/-8.24% |       3 |
+| `diffLines`                           | Representative size/edit mix               | 1,000 |  1,003.17 | +/-1.34% |       3 |
+| `diffGraphemes`                       | Representative prose and mixed-Unicode mix | 1,000 |  2,063.13 | +/-1.77% |       3 |
+| `diffGraphemes` + `cleanupSemantic`   | Scaled representative grapheme mix         | 1,000 |  2,017.36 | +/-0.92% |       3 |
+| `diffGraphemes` + `cleanupEfficiency` | Scaled representative grapheme mix         | 1,000 |  1,970.89 | +/-0.53% |       3 |
 
 #### Adversarial workloads
 
@@ -360,58 +360,58 @@ each listed size or orientation once per measured sample; all other schedules ru
 
 ##### Diff workflows
 
-| Workflow        | Schedule                                                                                     | Calls | Mean (ms) | RME       | Samples |
-| --------------- | -------------------------------------------------------------------------------------------- | ----: | --------: | --------- | ------: |
-| `diffLines`     | 9,500 disjoint unique lines per side                                                         |     1 |    2.8138 | +/-14.97% |       3 |
-| `diffLines`     | 128 repeated lines and 500,000 disjoint unique lines, in both orientations                   |     2 |   74.9019 | +/-31.84% |       3 |
-| `diffLines`     | Reversed unique lines at 256, 512, 1,024, and 2,048 lines per side                           |     4 |    1.2739 | +/-1.16%  |       3 |
-| `diffLines`     | Myers side of the relative work crossover at 100 lines per side                              |     1 |    0.2161 | +/-4.40%  |       3 |
-| `diffLines`     | Sparse side of the relative work crossover at 101 lines per side                             |     1 |    0.0452 | +/-45.50% |       3 |
-| `diffLines`     | Disjoint unique lines at 256, 512, 1,024, and 2,048 lines per side                           |     4 |    0.8296 | +/-3.57%  |       3 |
-| `diffLines`     | 1% shared position pairs over unique alphabets at 256, 512, 1,024, and 2,048 lines per side  |     4 |    1.1146 | +/-9.14%  |       3 |
-| `diffLines`     | 5% shared position pairs over unique alphabets at 256, 512, 1,024, and 2,048 lines per side  |     4 |    1.3120 | +/-11.82% |       3 |
-| `diffLines`     | 10% shared position pairs over unique alphabets at 256, 512, 1,024, and 2,048 lines per side |     4 |    1.3273 | +/-21.92% |       3 |
-| `diffLines`     | Duplicate-heavy low-distance fallback at 256, 512, 1,024, and 2,048 lines per side           |     4 |    0.6563 | +/-1.38%  |       3 |
-| `diffLines`     | Mostly equal unique low-distance inputs at 256, 512, 1,024, and 2,048 lines per side         |     4 |    1.2352 | +/-0.88%  |       3 |
-| `diffLines`     | Lower-match side of the relative memory crossover at 512, 1,024, and 2,048 lines per side    |     3 |    1.5390 | +/-0.83%  |       3 |
-| `diffLines`     | Higher-match side of the relative memory crossover at 512, 1,024, and 2,048 lines per side   |     3 |   47.4203 | +/-0.44%  |       3 |
-| `diffGraphemes` | 11,000 disjoint graphemes per side                                                           |     1 |    3.8488 | +/-2.07%  |       3 |
+| Workflow        | Schedule                                                                                     | Calls | Mean (ms) | RME        | Samples |
+| --------------- | -------------------------------------------------------------------------------------------- | ----: | --------: | ---------- | ------: |
+| `diffLines`     | 9,500 disjoint unique lines per side                                                         |     1 |    3.0640 | +/-1.18%   |       3 |
+| `diffLines`     | 128 repeated lines and 500,000 disjoint unique lines, in both orientations                   |     2 |   78.3585 | +/-23.47%  |       3 |
+| `diffLines`     | Reversed unique lines at 256, 512, 1,024, and 2,048 lines per side                           |     4 |    1.2255 | +/-1.60%   |       3 |
+| `diffLines`     | Myers side of the relative work crossover at 100 lines per side                              |     1 |    0.2156 | +/-8.78%   |       3 |
+| `diffLines`     | Sparse side of the relative work crossover at 101 lines per side                             |     1 |    0.0384 | +/-23.07%  |       3 |
+| `diffLines`     | Disjoint unique lines at 256, 512, 1,024, and 2,048 lines per side                           |     4 |    0.8400 | +/-1.21%   |       3 |
+| `diffLines`     | 1% shared position pairs over unique alphabets at 256, 512, 1,024, and 2,048 lines per side  |     4 |    1.1364 | +/-7.56%   |       3 |
+| `diffLines`     | 5% shared position pairs over unique alphabets at 256, 512, 1,024, and 2,048 lines per side  |     4 |    1.2350 | +/-12.24%  |       3 |
+| `diffLines`     | 10% shared position pairs over unique alphabets at 256, 512, 1,024, and 2,048 lines per side |     4 |    1.4016 | +/-21.59%  |       3 |
+| `diffLines`     | Duplicate-heavy low-distance fallback at 256, 512, 1,024, and 2,048 lines per side           |     4 |    0.6772 | +/-3.12%   |       3 |
+| `diffLines`     | Mostly equal unique low-distance inputs at 256, 512, 1,024, and 2,048 lines per side         |     4 |    1.2622 | +/-1.48%   |       3 |
+| `diffLines`     | Lower-match side of the relative memory crossover at 512, 1,024, and 2,048 lines per side    |     3 |    1.5217 | +/-3.82%   |       3 |
+| `diffLines`     | Higher-match side of the relative memory crossover at 512, 1,024, and 2,048 lines per side   |     3 |   47.7372 | +/-1.78%   |       3 |
+| `diffGraphemes` | 11,000 disjoint graphemes per side                                                           |     1 |    3.2610 | +/-108.00% |       3 |
 
 ##### Semantic cleanup workflows
 
 | Workflow                            | Schedule                                 | Calls | Mean (ms) | RME       | Samples |
 | ----------------------------------- | ---------------------------------------- | ----: | --------: | --------- | ------: |
-| `diffGraphemes` + `cleanupSemantic` | 4,250,000 equivalent semantic placements |     1 |  1,886.09 | +/-7.85%  |       3 |
-| `cleanupSemantic`                   | 100 consecutive shiftable edits          |     1 |    0.2373 | +/-8.23%  |       3 |
-| `cleanupSemantic`                   | 400 consecutive shiftable edits          |     1 |    0.8529 | +/-1.80%  |       3 |
-| `cleanupSemantic`                   | 1,600 consecutive shiftable edits        |     1 |    3.6013 | +/-4.95%  |       3 |
-| `cleanupSemantic`                   | 6,400 consecutive shiftable edits        |     1 |   16.7458 | +/-5.13%  |       3 |
-| `cleanupSemantic`                   | 250 chained trivial equalities           |     1 |    0.6296 | +/-9.24%  |       3 |
-| `cleanupSemantic`                   | 500 chained trivial equalities           |     1 |    1.1926 | +/-2.97%  |       3 |
-| `cleanupSemantic`                   | 1,000 chained trivial equalities         |     1 |    2.4092 | +/-0.99%  |       3 |
-| `cleanupSemantic`                   | 2,000 chained trivial equalities         |     1 |    5.2282 | +/-0.45%  |       3 |
-| `cleanupSemantic`                   | 4,000 chained trivial equalities         |     1 |   11.7667 | +/-23.30% |       3 |
+| `diffGraphemes` + `cleanupSemantic` | 4,250,000 equivalent semantic placements |     1 |  1,862.84 | +/-4.61%  |       3 |
+| `cleanupSemantic`                   | 100 consecutive shiftable edits          |     1 |    0.1441 | +/-14.46% |       3 |
+| `cleanupSemantic`                   | 400 consecutive shiftable edits          |     1 |    0.4958 | +/-3.59%  |       3 |
+| `cleanupSemantic`                   | 1,600 consecutive shiftable edits        |     1 |    2.1384 | +/-5.68%  |       3 |
+| `cleanupSemantic`                   | 6,400 consecutive shiftable edits        |     1 |   12.5115 | +/-46.74% |       3 |
+| `cleanupSemantic`                   | 250 chained trivial equalities           |     1 |    0.3213 | +/-3.32%  |       3 |
+| `cleanupSemantic`                   | 500 chained trivial equalities           |     1 |    0.6242 | +/-8.04%  |       3 |
+| `cleanupSemantic`                   | 1,000 chained trivial equalities         |     1 |    1.2736 | +/-3.19%  |       3 |
+| `cleanupSemantic`                   | 2,000 chained trivial equalities         |     1 |    2.9689 | +/-2.29%  |       3 |
+| `cleanupSemantic`                   | 4,000 chained trivial equalities         |     1 |    6.6781 | +/-1.41%  |       3 |
 
 ##### Efficiency cleanup workflows
 
 | Workflow                              | Schedule                                    | Calls | Mean (ms) | RME       | Samples |
 | ------------------------------------- | ------------------------------------------- | ----: | --------: | --------- | ------: |
-| `diffGraphemes` + `cleanupEfficiency` | 8,200 interleaved single-token replacements |     1 |  1,923.60 | +/-0.94%  |       3 |
-| `cleanupEfficiency`                   | One 100,000-token equality                  |     1 |    0.4015 | +/-6.41%  |       3 |
-| `cleanupEfficiency`                   | One replacement among 100,000 tokens        |     1 |    0.4305 | +/-12.42% |       3 |
-| `cleanupEfficiency`                   | 100 consecutive shiftable edits             |     1 |    0.4859 | +/-15.19% |       3 |
-| `cleanupEfficiency`                   | 400 consecutive shiftable edits             |     1 |    1.0184 | +/-24.37% |       3 |
-| `cleanupEfficiency`                   | 1,600 consecutive shiftable edits           |     1 |    3.6654 | +/-4.33%  |       3 |
-| `cleanupEfficiency`                   | 6,400 consecutive shiftable edits           |     1 |   26.9863 | +/-35.36% |       3 |
-| `cleanupEfficiency`                   | 250 chained trivial equalities              |     1 |    0.6495 | +/-19.65% |       3 |
-| `cleanupEfficiency`                   | 500 chained trivial equalities              |     1 |    1.2077 | +/-2.09%  |       3 |
-| `cleanupEfficiency`                   | 1,000 chained trivial equalities            |     1 |    2.4976 | +/-1.80%  |       3 |
-| `cleanupEfficiency`                   | 2,000 chained trivial equalities            |     1 |    5.7722 | +/-0.95%  |       3 |
-| `cleanupEfficiency`                   | 4,000 chained trivial equalities            |     1 |   12.5890 | +/-2.20%  |       3 |
-| `cleanupEfficiency`                   | 160 alternating equality candidates         |     1 |    0.1930 | +/-19.37% |       3 |
-| `cleanupEfficiency`                   | 320 alternating equality candidates         |     1 |    0.3630 | +/-13.62% |       3 |
-| `cleanupEfficiency`                   | 640 alternating equality candidates         |     1 |    0.7322 | +/-0.65%  |       3 |
-| `cleanupEfficiency`                   | 1,280 alternating equality candidates       |     1 |    1.4961 | +/-11.42% |       3 |
+| `diffGraphemes` + `cleanupEfficiency` | 8,200 interleaved single-token replacements |     1 |  1,914.96 | +/-0.39%  |       3 |
+| `cleanupEfficiency`                   | One 100,000-token equality                  |     1 |    0.4178 | +/-3.38%  |       3 |
+| `cleanupEfficiency`                   | One replacement among 100,000 tokens        |     1 |    0.4309 | +/-7.25%  |       3 |
+| `cleanupEfficiency`                   | 100 consecutive shiftable edits             |     1 |    0.3798 | +/-8.58%  |       3 |
+| `cleanupEfficiency`                   | 400 consecutive shiftable edits             |     1 |    0.5217 | +/-11.14% |       3 |
+| `cleanupEfficiency`                   | 1,600 consecutive shiftable edits           |     1 |    2.1807 | +/-6.58%  |       3 |
+| `cleanupEfficiency`                   | 6,400 consecutive shiftable edits           |     1 |   17.8593 | +/-15.81% |       3 |
+| `cleanupEfficiency`                   | 250 chained trivial equalities              |     1 |    0.7208 | +/-41.99% |       3 |
+| `cleanupEfficiency`                   | 500 chained trivial equalities              |     1 |    0.7840 | +/-1.68%  |       3 |
+| `cleanupEfficiency`                   | 1,000 chained trivial equalities            |     1 |    1.5793 | +/-9.38%  |       3 |
+| `cleanupEfficiency`                   | 2,000 chained trivial equalities            |     1 |    3.4758 | +/-2.35%  |       3 |
+| `cleanupEfficiency`                   | 4,000 chained trivial equalities            |     1 |    8.4316 | +/-7.57%  |       3 |
+| `cleanupEfficiency`                   | 160 alternating equality candidates         |     1 |    0.1951 | +/-2.52%  |       3 |
+| `cleanupEfficiency`                   | 320 alternating equality candidates         |     1 |    0.4435 | +/-41.28% |       3 |
+| `cleanupEfficiency`                   | 640 alternating equality candidates         |     1 |    0.8729 | +/-20.93% |       3 |
+| `cleanupEfficiency`                   | 1,280 alternating equality candidates       |     1 |    0.7472 | +/-3.87%  |       3 |
 
 ### Memory
 
@@ -431,19 +431,19 @@ process.
 
 | Workflow                              | Schedule                                   | Baseline RSS (MiB) | Peak RSS (MiB) | Peak increase (MiB) |
 | ------------------------------------- | ------------------------------------------ | -----------------: | -------------: | ------------------: |
-| `diffLines`                           | Representative size/edit mix               |              99.27 |         373.55 |              274.28 |
-| `diffGraphemes`                       | Representative prose and mixed-Unicode mix |              99.10 |         269.14 |              170.04 |
-| `diffGraphemes` + `cleanupSemantic`   | Scaled representative grapheme mix         |              99.16 |         270.39 |              171.23 |
-| `diffGraphemes` + `cleanupEfficiency` | Scaled representative grapheme mix         |              99.07 |         274.59 |              175.51 |
+| `diffLines`                           | Representative size/edit mix               |             100.11 |         333.54 |              233.43 |
+| `diffGraphemes`                       | Representative prose and mixed-Unicode mix |             100.01 |         234.59 |              134.58 |
+| `diffGraphemes` + `cleanupSemantic`   | Scaled representative grapheme mix         |             100.57 |         237.91 |              137.34 |
+| `diffGraphemes` + `cleanupEfficiency` | Scaled representative grapheme mix         |             100.50 |         235.39 |              134.89 |
 
 #### Adversarial workloads
 
 | Workflow            | Schedules                                    | Baseline RSS (MiB) | Peak RSS (MiB) | Peak increase (MiB) |
 | ------------------- | -------------------------------------------- | -----------------: | -------------: | ------------------: |
-| `diffLines`         | All adversarial line-diff schedules          |              98.99 |         423.72 |              324.73 |
-| `diffGraphemes`     | 11,000 disjoint graphemes per side           |              99.49 |         214.97 |              115.48 |
-| `cleanupSemantic`   | All adversarial semantic-cleanup schedules   |              98.74 |       1,143.62 |            1,044.88 |
-| `cleanupEfficiency` | All adversarial efficiency-cleanup schedules |              99.00 |         383.39 |              284.38 |
+| `diffLines`         | All adversarial line-diff schedules          |             100.15 |         378.27 |              278.12 |
+| `diffGraphemes`     | 11,000 disjoint graphemes per side           |             100.45 |         178.30 |               77.86 |
+| `cleanupSemantic`   | All adversarial semantic-cleanup schedules   |             100.29 |       1,190.42 |            1,090.14 |
+| `cleanupEfficiency` | All adversarial efficiency-cleanup schedules |             100.21 |         377.02 |              276.82 |
 
 The four representative schedules and the two composed cleanup stress fixtures target roughly two seconds per measured
 schedule on the reference machine. The disjoint fixtures retain their historical sizes and are now intentionally much
