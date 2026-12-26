@@ -1,4 +1,4 @@
-import { beforeAll, bench, describe } from 'vitest';
+import { beforeAll, describe, test } from 'vitest';
 import { diffGraphemes } from '../../src/grapheme.js';
 import { benchmarkOptions, defaultGraphemeDiffOptions } from './helpers/options.js';
 import { validateGraphemeWorkload } from './helpers/preflight.js';
@@ -7,14 +7,17 @@ import { adversarialGraphemeCount, adversarialGraphemeWorkload } from './workloa
 beforeAll(() => validateGraphemeWorkload(adversarialGraphemeWorkload));
 
 describe('adversarial diffGraphemes workload', () => {
-  bench(
-    `one call with ${adversarialGraphemeCount.toLocaleString('en-US')} disjoint graphemes per side`,
-    () =>
-      void diffGraphemes(
-        adversarialGraphemeWorkload.before,
-        adversarialGraphemeWorkload.after,
-        defaultGraphemeDiffOptions,
-      ),
-    benchmarkOptions,
-  );
+  const name = `one call with ${adversarialGraphemeCount.toLocaleString('en-US')} disjoint graphemes per side`;
+
+  test(name, async ({ bench }) => {
+    await bench(
+      name,
+      () =>
+        void diffGraphemes(
+          adversarialGraphemeWorkload.before,
+          adversarialGraphemeWorkload.after,
+          defaultGraphemeDiffOptions,
+        ),
+    ).run(benchmarkOptions);
+  });
 });

@@ -1,4 +1,4 @@
-import { beforeAll, bench, describe } from 'vitest';
+import { beforeAll, describe, test } from 'vitest';
 import { cleanupSemantic, EQUAL, INSERT, type Diff } from '../../src/cleanup.js';
 import { diffGraphemes } from '../../src/grapheme.js';
 import { benchmarkOptions, defaultGraphemeDiffOptions, defaultSemanticCleanupOptions } from './helpers/options.js';
@@ -46,39 +46,42 @@ beforeAll(() => {
 });
 
 describe('adversarial diffGraphemes and cleanupSemantic workload', () => {
-  bench(
-    `one composed call with ${adversarialSemanticPlacementCount.toLocaleString('en-US')} equivalent semantic placements`,
-    () =>
-      void cleanupSemantic(
-        diffGraphemes(
-          adversarialSemanticWorkload.before,
-          adversarialSemanticWorkload.after,
-          defaultGraphemeDiffOptions,
+  const name = `one composed call with ${adversarialSemanticPlacementCount.toLocaleString('en-US')} equivalent semantic placements`;
+
+  test(name, async ({ bench }) => {
+    await bench(
+      name,
+      () =>
+        void cleanupSemantic(
+          diffGraphemes(
+            adversarialSemanticWorkload.before,
+            adversarialSemanticWorkload.after,
+            defaultGraphemeDiffOptions,
+          ),
+          defaultSemanticCleanupOptions,
         ),
-        defaultSemanticCleanupOptions,
-      ),
-    benchmarkOptions,
-  );
+    ).run(benchmarkOptions);
+  });
 });
 
 describe('adversarial cleanupSemantic inputs', () => {
   for (let index = 0; index < cleanupShiftGroupCounts.length; index++) {
     const groupCount = cleanupShiftGroupCounts[index] as number;
     const shiftChain = cleanupShiftChains[index] as readonly Diff[];
-    bench(
-      `${groupCount.toLocaleString('en-US')} consecutive shiftable edits`,
-      () => void cleanupSemantic(shiftChain, defaultSemanticCleanupOptions),
-      benchmarkOptions,
-    );
+    const name = `${groupCount.toLocaleString('en-US')} consecutive shiftable edits`;
+
+    test(name, async ({ bench }) => {
+      await bench(name, () => void cleanupSemantic(shiftChain, defaultSemanticCleanupOptions)).run(benchmarkOptions);
+    });
   }
 
   for (let index = 0; index < cleanupEqualityGroupCounts.length; index++) {
     const groupCount = cleanupEqualityGroupCounts[index] as number;
     const equalityChain = cleanupEqualityChains[index] as readonly Diff[];
-    bench(
-      `${groupCount.toLocaleString('en-US')} chained trivial equalities`,
-      () => void cleanupSemantic(equalityChain, defaultSemanticCleanupOptions),
-      benchmarkOptions,
-    );
+    const name = `${groupCount.toLocaleString('en-US')} chained trivial equalities`;
+
+    test(name, async ({ bench }) => {
+      await bench(name, () => void cleanupSemantic(equalityChain, defaultSemanticCleanupOptions)).run(benchmarkOptions);
+    });
   }
 });

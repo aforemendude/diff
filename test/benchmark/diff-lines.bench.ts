@@ -1,4 +1,4 @@
-import { beforeAll, bench, describe } from 'vitest';
+import { beforeAll, describe, test } from 'vitest';
 import { diffLines } from '../../src/line.js';
 import {
   REPRESENTATIVE_CALL_COUNT,
@@ -32,12 +32,13 @@ beforeAll(() => {
 });
 
 describe('representative diffLines workload', () => {
-  bench(
-    '1,000 calls across the documented size, change-ratio, and edit-topology mix',
-    () =>
+  const name = '1,000 calls across the documented size, change-ratio, and edit-topology mix';
+
+  test(name, async ({ bench }) => {
+    await bench(name, () =>
       runWorkloadSchedule(representativeLineSchedule, ({ workload }) =>
         diffLines(workload.before, workload.after, defaultLineDiffOptions),
       ),
-    benchmarkOptions,
-  );
+    ).run(benchmarkOptions);
+  });
 });

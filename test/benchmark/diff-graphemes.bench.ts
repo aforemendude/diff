@@ -1,4 +1,4 @@
-import { beforeAll, bench, describe } from 'vitest';
+import { beforeAll, describe, test } from 'vitest';
 import { diffGraphemes } from '../../src/grapheme.js';
 import {
   REPRESENTATIVE_CALL_COUNT,
@@ -26,12 +26,13 @@ beforeAll(() => {
 });
 
 describe('representative diffGraphemes workload', () => {
-  bench(
-    '1,000 calls across a deterministic prose and mixed-Unicode mix',
-    () =>
+  const name = '1,000 calls across a deterministic prose and mixed-Unicode mix';
+
+  test(name, async ({ bench }) => {
+    await bench(name, () =>
       runWorkloadSchedule(schedule, (workload) =>
         diffGraphemes(workload.before, workload.after, defaultGraphemeDiffOptions),
       ),
-    benchmarkOptions,
-  );
+    ).run(benchmarkOptions);
+  });
 });

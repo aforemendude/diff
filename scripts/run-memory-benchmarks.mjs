@@ -25,7 +25,8 @@ const runBenchmarkWorker = async (benchmarkFile) => {
 
   globalThis.gc();
   const baselineRss = process.memoryUsage.rss();
-  const vitest = await startVitest('benchmark', [benchmarkFile], {
+  const vitest = await startVitest([benchmarkFile], {
+    benchmark: { enabled: true },
     color: false,
     fileParallelism: false,
     maxWorkers: 1,

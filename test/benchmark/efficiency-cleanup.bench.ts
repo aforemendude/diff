@@ -1,4 +1,4 @@
-import { beforeAll, bench, describe } from 'vitest';
+import { beforeAll, describe, test } from 'vitest';
 import { cleanupEfficiency } from '../../src/cleanup.js';
 import { diffGraphemes } from '../../src/grapheme.js';
 import {
@@ -32,15 +32,16 @@ beforeAll(() => {
 });
 
 describe('representative diffGraphemes and cleanupEfficiency workload', () => {
-  bench(
-    '1,000 composed calls across a deterministic prose and mixed-Unicode mix',
-    () =>
+  const name = '1,000 composed calls across a deterministic prose and mixed-Unicode mix';
+
+  test(name, async ({ bench }) => {
+    await bench(name, () =>
       runWorkloadSchedule(schedule, (workload) =>
         cleanupEfficiency(
           diffGraphemes(workload.before, workload.after, defaultGraphemeDiffOptions),
           defaultEfficiencyCleanupOptions,
         ),
       ),
-    benchmarkOptions,
-  );
+    ).run(benchmarkOptions);
+  });
 });

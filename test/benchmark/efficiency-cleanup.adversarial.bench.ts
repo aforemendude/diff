@@ -1,4 +1,4 @@
-import { beforeAll, bench, describe } from 'vitest';
+import { beforeAll, describe, test } from 'vitest';
 import { cleanupEfficiency, EQUAL, type Diff } from '../../src/cleanup.js';
 import { diffGraphemes } from '../../src/grapheme.js';
 import { benchmarkOptions, defaultEfficiencyCleanupOptions, defaultGraphemeDiffOptions } from './helpers/options.js';
@@ -60,53 +60,63 @@ beforeAll(() => {
 });
 
 describe('adversarial diffGraphemes and cleanupEfficiency workload', () => {
-  bench(
-    `one composed call with ${adversarialEfficiencyGroupCount.toLocaleString('en-US')} interleaved replacements`,
-    () =>
-      void cleanupEfficiency(
-        diffGraphemes(
-          adversarialEfficiencyWorkload.before,
-          adversarialEfficiencyWorkload.after,
-          defaultGraphemeDiffOptions,
+  const name = `one composed call with ${adversarialEfficiencyGroupCount.toLocaleString('en-US')} interleaved replacements`;
+
+  test(name, async ({ bench }) => {
+    await bench(
+      name,
+      () =>
+        void cleanupEfficiency(
+          diffGraphemes(
+            adversarialEfficiencyWorkload.before,
+            adversarialEfficiencyWorkload.after,
+            defaultGraphemeDiffOptions,
+          ),
+          defaultEfficiencyCleanupOptions,
         ),
-        defaultEfficiencyCleanupOptions,
-      ),
-    benchmarkOptions,
-  );
+    ).run(benchmarkOptions);
+  });
 });
 
 describe('adversarial cleanupEfficiency low-edit inputs', () => {
-  bench(
-    'one 100,000-token equality',
-    () => void cleanupEfficiency(unchangedCleanupDiff, defaultEfficiencyCleanupOptions),
-    benchmarkOptions,
-  );
-  bench(
-    'one replacement among 100,000 tokens',
-    () => void cleanupEfficiency(oneReplacementCleanupDiff, defaultEfficiencyCleanupOptions),
-    benchmarkOptions,
-  );
+  test('one 100,000-token equality', async ({ bench }) => {
+    await bench(
+      'one 100,000-token equality',
+      () => void cleanupEfficiency(unchangedCleanupDiff, defaultEfficiencyCleanupOptions),
+    ).run(benchmarkOptions);
+  });
+
+  test('one replacement among 100,000 tokens', async ({ bench }) => {
+    await bench(
+      'one replacement among 100,000 tokens',
+      () => void cleanupEfficiency(oneReplacementCleanupDiff, defaultEfficiencyCleanupOptions),
+    ).run(benchmarkOptions);
+  });
 });
 
 describe('adversarial cleanupEfficiency normalization inputs', () => {
   for (let index = 0; index < cleanupShiftGroupCounts.length; index++) {
     const groupCount = cleanupShiftGroupCounts[index] as number;
     const shiftChain = cleanupShiftChains[index] as readonly Diff[];
-    bench(
-      `${groupCount.toLocaleString('en-US')} consecutive shiftable edits`,
-      () => void cleanupEfficiency(shiftChain, defaultEfficiencyCleanupOptions),
-      benchmarkOptions,
-    );
+    const name = `${groupCount.toLocaleString('en-US')} consecutive shiftable edits`;
+
+    test(name, async ({ bench }) => {
+      await bench(name, () => void cleanupEfficiency(shiftChain, defaultEfficiencyCleanupOptions)).run(
+        benchmarkOptions,
+      );
+    });
   }
 
   for (let index = 0; index < cleanupEqualityGroupCounts.length; index++) {
     const groupCount = cleanupEqualityGroupCounts[index] as number;
     const equalityChain = cleanupEqualityChains[index] as readonly Diff[];
-    bench(
-      `${groupCount.toLocaleString('en-US')} chained trivial equalities`,
-      () => void cleanupEfficiency(equalityChain, defaultEfficiencyCleanupOptions),
-      benchmarkOptions,
-    );
+    const name = `${groupCount.toLocaleString('en-US')} chained trivial equalities`;
+
+    test(name, async ({ bench }) => {
+      await bench(name, () => void cleanupEfficiency(equalityChain, defaultEfficiencyCleanupOptions)).run(
+        benchmarkOptions,
+      );
+    });
   }
 });
 
@@ -114,10 +124,12 @@ describe('adversarial cleanupEfficiency backtracking inputs', () => {
   for (let index = 0; index < efficiencyBacktrackingEqualityCounts.length; index++) {
     const equalityCount = efficiencyBacktrackingEqualityCounts[index] as number;
     const backtrackingChain = efficiencyBacktrackingChains[index] as readonly Diff[];
-    bench(
-      `${equalityCount.toLocaleString('en-US')} alternating equality candidates`,
-      () => void cleanupEfficiency(backtrackingChain, defaultEfficiencyCleanupOptions),
-      benchmarkOptions,
-    );
+    const name = `${equalityCount.toLocaleString('en-US')} alternating equality candidates`;
+
+    test(name, async ({ bench }) => {
+      await bench(name, () => void cleanupEfficiency(backtrackingChain, defaultEfficiencyCleanupOptions)).run(
+        benchmarkOptions,
+      );
+    });
   }
 });
