@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.benchmark.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": false,
+    "outDir": "dist/esm/benchmark"
+  }
+}

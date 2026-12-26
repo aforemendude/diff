@@ -333,7 +333,8 @@ line endings, disabled trivial-case shortcuts, the pinned `en` locale, and an ed
 defaults except for the locale pin, which avoids host-default differences between benchmark environments. Forced
 algorithms and other non-default options remain correctness-test inputs rather than benchmark scores. Fixture generation
 and correctness preflight are outside the timed regions, and neither command enforces a machine-specific performance
-threshold.
+threshold. The benchmark commands compile the current source and benchmark fixtures to ESM under `dist/esm/benchmark`
+and run them with Vitest's native module runner, so timing excludes Vite's module-export getters.
 
 The following calibration results were measured on 2026-08-22 with Node.js 24.19.0, npm 11.17.0, Vitest 4.1.10, Linux
 7.0.0 on x86-64, and a four-core Intel N95.

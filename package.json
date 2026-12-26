@@ -77,10 +77,11 @@
     "url": "git+https://github.com/aforemendude/diff.git"
   },
   "scripts": {
-    "benchmark": "npm run benchmark:typecheck && vitest bench --run --no-file-parallelism test/benchmark/diff-lines.bench.ts test/benchmark/diff-graphemes.bench.ts test/benchmark/semantic-cleanup.bench.ts test/benchmark/efficiency-cleanup.bench.ts",
-    "benchmark:adversarial": "npm run benchmark:typecheck && vitest bench --run --no-file-parallelism test/benchmark/diff-lines.adversarial.bench.ts test/benchmark/diff-graphemes.adversarial.bench.ts test/benchmark/semantic-cleanup.adversarial.bench.ts test/benchmark/efficiency-cleanup.adversarial.bench.ts",
-    "benchmark:adversarial:memory": "npm run benchmark:typecheck && node scripts/run-memory-benchmarks.mjs adversarial",
-    "benchmark:memory": "npm run benchmark:typecheck && node scripts/run-memory-benchmarks.mjs representative",
+    "benchmark": "npm run benchmark:build && vitest bench --config vitest.benchmark.config.mts --run --no-file-parallelism dist/esm/benchmark/test/benchmark/diff-lines.bench.js dist/esm/benchmark/test/benchmark/diff-graphemes.bench.js dist/esm/benchmark/test/benchmark/semantic-cleanup.bench.js dist/esm/benchmark/test/benchmark/efficiency-cleanup.bench.js",
+    "benchmark:adversarial": "npm run benchmark:build && vitest bench --config vitest.benchmark.config.mts --run --no-file-parallelism dist/esm/benchmark/test/benchmark/diff-lines.adversarial.bench.js dist/esm/benchmark/test/benchmark/diff-graphemes.adversarial.bench.js dist/esm/benchmark/test/benchmark/semantic-cleanup.adversarial.bench.js dist/esm/benchmark/test/benchmark/efficiency-cleanup.adversarial.bench.js",
+    "benchmark:adversarial:memory": "npm run benchmark:build && node scripts/run-memory-benchmarks.mjs adversarial",
+    "benchmark:build": "npm run build && tsc --project tsconfig.benchmark.build.json",
+    "benchmark:memory": "npm run benchmark:build && node scripts/run-memory-benchmarks.mjs representative",
     "benchmark:typecheck": "tsc --project tsconfig.benchmark.json",
     "build": "npm run clean && npm run build:cjs && npm run build:esm && node scripts/write-dist-package-json.mjs",
     "build:cjs": "tsc --project tsconfig.json",

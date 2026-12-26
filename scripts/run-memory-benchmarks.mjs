@@ -3,16 +3,16 @@ import { fileURLToPath } from 'node:url';
 
 const benchmarkGroups = {
   adversarial: [
-    'test/benchmark/diff-lines.adversarial.bench.ts',
-    'test/benchmark/diff-graphemes.adversarial.bench.ts',
-    'test/benchmark/semantic-cleanup.adversarial.bench.ts',
-    'test/benchmark/efficiency-cleanup.adversarial.bench.ts',
+    'dist/esm/benchmark/test/benchmark/diff-lines.adversarial.bench.js',
+    'dist/esm/benchmark/test/benchmark/diff-graphemes.adversarial.bench.js',
+    'dist/esm/benchmark/test/benchmark/semantic-cleanup.adversarial.bench.js',
+    'dist/esm/benchmark/test/benchmark/efficiency-cleanup.adversarial.bench.js',
   ],
   representative: [
-    'test/benchmark/diff-lines.bench.ts',
-    'test/benchmark/diff-graphemes.bench.ts',
-    'test/benchmark/semantic-cleanup.bench.ts',
-    'test/benchmark/efficiency-cleanup.bench.ts',
+    'dist/esm/benchmark/test/benchmark/diff-lines.bench.js',
+    'dist/esm/benchmark/test/benchmark/diff-graphemes.bench.js',
+    'dist/esm/benchmark/test/benchmark/semantic-cleanup.bench.js',
+    'dist/esm/benchmark/test/benchmark/efficiency-cleanup.bench.js',
   ],
 };
 
@@ -26,8 +26,8 @@ const runBenchmarkWorker = async (benchmarkFile) => {
   globalThis.gc();
   const baselineRss = process.memoryUsage.rss();
   const vitest = await startVitest([benchmarkFile], {
-    benchmark: { enabled: true },
     color: false,
+    config: 'vitest.benchmark.config.mts',
     fileParallelism: false,
     maxWorkers: 1,
     pool: 'threads',
